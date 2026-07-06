@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "songscribe"
+version = "0.1.0"
+description = "Local lyrics transcription pipeline: vocal separation, vocal activity segmentation, and Whisper ASR."
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "faster-whisper>=1.2.0,<2",
+    "imageio-ffmpeg>=0.6.0,<1",
+    "numpy>=1.26,<3",
+    "soundfile>=0.12.1,<1",
+]
+
+[project.optional-dependencies]
+separation = [
+    "demucs>=4.0.1,<5",
+]
+capture = [
+    "soundcard>=0.4.4,<1",
+]
+dev = [
+    "pytest>=8,<10",
+]
+
+[project.scripts]
+songscribe = "songscribe.cli:main"
+songscribe-capture = "songscribe.capture:main"
+media-combiner = "media_combiner.cli:main"
+media-combiner-bridge = "media_combiner.bridge:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
